@@ -1,0 +1,728 @@
+/* ========================================
+   🖼️ CSS خاص بالصور - موقع عزالدين سلمان
+   ======================================== */
+
+/* ===== معرض الصور الرئيسي ===== */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.image-gallery-item {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 16/10;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.image-gallery-item:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 60px rgba(0, 245, 255, 0.2);
+}
+
+.image-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.image-gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.image-gallery-item .image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(0, 0, 0, 0.3) 50%,
+        rgba(0, 0, 0, 0.8) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.image-gallery-item:hover .image-overlay {
+    opacity: 1;
+}
+
+.image-overlay h4 {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    transform: translateY(20px);
+    transition: transform 0.4s ease 0.1s;
+}
+
+.image-overlay p {
+    color: #ccc;
+    font-size: 14px;
+    transform: translateY(20px);
+    transition: transform 0.4s ease 0.2s;
+}
+
+.image-gallery-item:hover .image-overlay h4,
+.image-gallery-item:hover .image-overlay p {
+    transform: translateY(0);
+}
+
+/* ===== صورة شخصية مع تأثير ===== */
+.profile-image-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+}
+
+.profile-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid transparent;
+    background: linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: profileGlow 3s ease-in-out infinite alternate;
+    transition: transform 0.5s ease;
+}
+
+.profile-image:hover {
+    transform: scale(1.05);
+}
+
+@keyframes profileGlow {
+    from {
+        filter: drop-shadow(0 0 15px rgba(0, 245, 255, 0.3));
+    }
+    to {
+        filter: drop-shadow(0 0 30px rgba(0, 245, 255, 0.6));
+    }
+}
+
+.profile-image-bg {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    width: calc(100% + 20px);
+    height: calc(100% + 20px);
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        var(--primary),
+        var(--secondary),
+        var(--gold),
+        var(--green),
+        var(--primary)
+    );
+    animation: rotateGradient 4s linear infinite;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+@keyframes rotateGradient {
+    to { transform: rotate(360deg); }
+}
+
+/* ===== بطاقة صورة الدورة ===== */
+.course-image-card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.4s ease;
+}
+
+.course-image-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0, 245, 255, 0.15);
+    border-color: rgba(0, 245, 255, 0.3);
+}
+
+.course-image-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.course-image-card:hover img {
+    transform: scale(1.05);
+}
+
+.course-image-card .course-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(10px);
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+}
+
+.course-image-card .course-info {
+    padding: 20px;
+}
+
+.course-image-card .course-info h3 {
+    font-size: 20px;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.course-image-card .course-info p {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.7;
+}
+
+/* ===== صورة البانر ===== */
+.banner-image {url(WIN_14470622_20_11_10_Pro.jpg) 
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    border-radius: 25px;
+    overflow: hidden;
+    position: relative;
+}
+
+.banner-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.banner-image .banner-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 5, 16, 0.9) 0%,
+        rgba(5, 5, 16, 0.5) 50%,
+        transparent 100%
+    );
+    display: flex;
+    align-items: center;
+    padding: 50px;
+}
+
+.banner-text {
+    max-width: 500px;
+}
+
+.banner-text h2 {
+    font-size: 36px;
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: 900;
+}
+
+.banner-text p {
+    font-size: 16px;
+    color: #ccc;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* ===== صورة مصغرة ===== */
+.thumbnail-image {url(WIN_14470622_20_11_10_Pro.jpg)
+    width: 80px;
+    height: 80px;
+    border-radius: 15px;
+    object-fit: cover;
+    border: 2px solid rgba(0, 245, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.thumbnail-image:hover {
+    border-color: var(--primary);
+    transform: scale(1.1);
+    box-shadow: 0 5px 20px rgba(0, 245, 255, 0.3);
+}
+
+/* ===== صورة الخلفية ===== */
+.section-background {
+    position: relative;
+    overflow: hidden;
+}
+
+.section-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    opacity: 0.05;
+    z-index: 0;
+}
+
+/* ===== Lightbox ===== */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: lightboxZoom 0.4s ease;
+}
+
+@keyframes lightboxZoom {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.lightbox-close:hover {
+    background: rgba(239, 68, 68, 0.3);
+    border-color: var(--red);
+    transform: rotate(90deg);
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.lightbox-nav:hover {
+    background: rgba(0, 245, 255, 0.2);
+    border-color: var(--primary);
+}
+
+.lightbox-prev { left: 30px; }
+.lightbox-next { right: 30px; }
+
+.lightbox-counter {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #888;
+    font-size: 14px;
+}
+
+/* ===== صورة متحركة ===== */
+.animated-image {url(WIN_14470622_20_11_10_Pro.jpg)
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.animated-image img {
+    width: 100%;
+    display: block;
+}
+
+.animated-image::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent 40%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 60%
+    );
+    animation: imageShine 4s ease-in-out infinite;
+}
+
+@keyframes imageShine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* ===== صورة بروفايل صغيرة ===== */
+.avatar-image {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(0, 245, 255, 0.3);
+}
+
+.avatar-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+}
+
+/* ===== صورة الشهادة ===== */
+.certificate-image {
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    border: 3px solid rgba(0, 245, 255, 0.3);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.certificate-image:hover {
+    transform: scale(1.03);
+    border-color: var(--gold);
+    box-shadow: 0 20px 60px rgba(245, 158, 11, 0.2);
+}
+
+/* ===== صورة الشعار ===== */
+.logo-image {url(WIN_14470622_20_11_10_Pro.jpg)
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    object-fit: contain;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    padding: 8px;
+    animation: logoPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes logoPulse {
+    from { filter: drop-shadow(0 0 5px rgba(0, 245, 255, 0.3)); }
+    to { filter: drop-shadow(0 0 15px rgba(0, 245, 255, 0.6)); }
+}
+
+/* ===== صورة متجاوبة ===== */
+.responsive-image {
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    border-radius: 15px;
+    transition: all 0.4s ease;
+}
+
+/* ===== تأثير تحميل الصورة ===== */
+.image-loading {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 20px;
+}
+
+.image-loading::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0, 245, 255, 0.1),
+        transparent
+    );
+    animation: imageLoading 1.5s ease-in-out infinite;
+}
+
+@keyframes imageLoading {
+    to { left: 100%; }
+}
+
+/* ===== صورة مع تأثير Parallax ===== */
+.parallax-image {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 400px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.parallax-image .parallax-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(5, 5, 16, 0.7);
+}
+
+.parallax-image .parallax-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 40px;
+}
+
+.parallax-image .parallax-content h2 {
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.parallax-image .parallax-content p {
+    font-size: 18px;
+    color: #ccc;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ===== صورة الفريق ===== */
+.team-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid rgba(0, 245, 255, 0.3);
+    transition: all 0.4s ease;
+    margin: 0 auto;
+    display: block;
+}
+
+.team-image:hover {
+    transform: scale(1.1);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.3);
+}
+
+.team-card {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    transition: all 0.4s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(0, 245, 255, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.team-card h3 {
+    color: #fff;
+    font-size: 18px;
+    margin-top: 15px;
+    margin-bottom: 5px;
+}
+
+.team-card p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* ===== صورة الشارت ===== */
+.chart-image {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 15px;
+    border: 2px solid rgba(0, 245, 255, 0.2);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+}
+
+.chart-image:hover {
+    border-color: var(--primary);
+    transform: scale(1.02);
+    box-shadow: 0 15px 50px rgba(0, 245, 255, 0.2);
+}
+
+/* ===== صورة المنتج ===== */
+.product-image {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+}
+
+.product-image:hover {
+    border-color: var(--primary);
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 245, 255, 0.2);
+}
+
+/* ===== صورة الخلفية المتدرجة ===== */
+.gradient-image-bg {
+    background: linear-gradient(
+        135deg,
+        rgba(0, 245, 255, 0.1) 0%,
+        rgba(124, 58, 237, 0.1) 50%,
+        rgba(245, 158, 11, 0.1) 100%
+    );
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.gradient-image-bg::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(0, 245, 255, 0.05),
+        transparent,
+        rgba(124, 58, 237, 0.05),
+        transparent
+    );
+    animation: rotateGradient 10s linear infinite;
+}
+
+/* ===== تأثيرات خاصة ===== */
+.image-hover-zoom {
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.image-hover-zoom img {
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image-hover-zoom:hover img {
+    transform: scale(1.15);
+}
+
+.image-hover-rotate {
+    transition: transform 0.6s ease;
+}
+
+.image-hover-rotate:hover {
+    transform: rotate(3deg) scale(1.05);
+}
+
+.image-hover-flip {
+    perspective: 1000px;
+}
+
+.image-hover-flip img {
+    transition: transform 0.6s ease;
+}
+
+.image-hover-flip:hover img {
+    transform: rotateY(10deg);
+}
+
+/* ===== Lazy Load ===== */
+.image-lazy {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.image-lazy.loaded {
+    opacity: 1;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .image-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-image img {
+        height: 250px;
+    }
+
+    .banner-text h2 {
+        font-size: 24px;
+    }
+
+    .parallax-image {
+        height: 250px;
+    }
+
+    .parallax-image .parallax-content h2 {
+        font-size: 28px;
+    }
+
+    .profile-image-container {
+        width: 200px;
+        height: 200px;
+    }
+}

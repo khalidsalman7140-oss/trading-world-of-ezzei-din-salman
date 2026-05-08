@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head> 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عزالدين سلمان | عالم التداول الاحترافي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p: #00f5ff; --s: #7c3aed; --a: #f59e0b; --d: #0a0a1a; --dk: #050510;
+  --g: #10b981; --r: #ef4444; --pr: #a855f7; --gl: rgba(255,255,255,0.04);
+  --gb: rgba(255,255,255,0.08);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Cairo',sans-serif; background:var(--dk); color:#e0e0e0; overflow-x:hidden; scroll-behavior:smooth; }
+::-webkit-scrollbar { width:8px; }
+::-webkit-scrollbar-track { background:var(--dk); }
+::-webkit-scrollbar-thumb { background:linear-gradient(var(--p),var(--s)); border-radius:10px; }
+
+/* UTILS */
+.ctn { max-width:1200px; margin:0 auto; padding:0 20px; }
+.sec { padding:80px 0; position:relative; z-index:2; }
+.sh { text-align:center; margin-bottom:50px; }
+.sb { display:inline-flex; align-items:center; gap:8px; padding:8px 18px; background:rgba(0,245,255,0.08); border:1px solid rgba(0,245,255,0.2); border-radius:50px; font-size:13px; color:var(--p); margin-bottom:15px; }
+.st { font-size:clamp(28px,5vw,46px); font-weight:900; margin-bottom:12px; }
+.st .hl { background:linear-gradient(90deg,var(--p),var(--a)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.sd { font-size:16px; color:#777; max-width:600px; margin:0 auto; line-height:1.8; }
+
+/* LOADER */
+#ld { position:fixed; inset:0; background:var(--dk); z-index:99999; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:0.5s; }
+#ld.h { opacity:0; visibility:hidden; pointer-events:none; }
+.lr { width:70px; height:70px; border-radius:50%; border:4px solid transparent; border-top:4px solid var(--p); border-right:4px solid var(--s); animation:sp 1s linear infinite; position:relative; }
+@keyframes sp { to { transform:rotate(360deg); } }
+.lt { margin-top:20px; font-size:16px; color:var(--p); animation:shim 2s infinite; }
+@keyframes shim { 0%,100%{opacity:0.6} 50%{opacity:1} }
+
+/* PARTICLES */
+#pts { position:fixed; inset:0; pointer-events:none; z-index:0; }
+.pt { position:absolute; border-radius:50%; opacity:0.3; animation:flt linear infinite; }
+@keyframes flt { 0%{transform:translateY(100vh) scale(0);opacity:0} 10%{opacity:0.4} 90%{opacity:0.4} 100%{transform:translateY(-10vh) scale(1.5);opacity:0} }
+
+/* NAV */
+.nav { position:fixed; top:0; left:0; right:0; z-index:1000; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; transition:0.4s; background:transparent; }
+.nav.sc { background:rgba(5,5,16,0.95); backdrop-filter:blur(15px); box-shadow:0 5px 20px rgba(0,0,0,0.4); }
+.nl { display:flex; align-items:center; gap:10px; text-decoration:none; }
+.nl .ni { width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--p),var(--s)); display:flex; align-items:center; justify-content:center; font-weight:900; color:#fff; box-shadow:0 0 15px rgba(0,245,255,0.4); }
+.nl .nt { font-size:18px; font-weight:900; color:var(--p); }
+.nv { display:flex; gap:10px; list-style:none; }
+.nv a { color:#ccc; text-decoration:none; padding:8px 12px; border-radius:8px; font-weight:600; font-size:14px; transition:0.3s; }
+.nv a:hover, .nv a.act { color:var(--p); background:rgba(0,245,255,0.1); }
+.nb { display:none; background:none; border:none; color:var(--p); font-size:24px; cursor:pointer; }
+
+/* HERO */
+.hero { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:100px 20px 60px; position:relative; overflow:hidden; }
+.hero::before { content:''; position:absolute; inset:0; background:linear-gradient(rgba(5,5,16,0.7), rgba(5,5,16,0.9)); z-index:1; }
+.hero-bg { position:absolute; inset:0; z-index:0; }
+.hero-bg img { width:100%; height:100%; object-fit:cover; }
+.hc { position:relative; z-index:2; text-align:center; max-width:900px; }
+.hb { display:inline-flex; align-items:center; gap:8px; padding:8px 18px; background:rgba(0,245,255,0.1); border:1px solid rgba(0,245,255,0.3); border-radius:50px; font-size:13px; color:var(--p); margin-bottom:20px; }
+.dot { width:8px; height:8px; background:var(--g); border-radius:50%; animation:blk 1.5s infinite; }
+@keyframes blk { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.ht { font-size:clamp(34px,8vw,65px); font-weight:900; line-height:1.2; margin-bottom:15px; }
+.ht .gr { background:linear-gradient(90deg,var(--p),var(--a),var(--s),var(--p)); background-size:300%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:gs 4s infinite; }
+@keyframes gs { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+.hs { font-size:clamp(15px,2.5vw,22px); color:#aaa; margin-bottom:15px; }
+.hd { font-size:15px; color:#888; max-width:650px; margin:0 auto 30px; line-height:1.9; }
+.hbts { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:40px; }
+.bt { padding:12px 24px; border-radius:12px; font-size:15px; font-weight:700; font-family:'Cairo'; cursor:pointer; transition:0.3s; display:inline-flex; align-items:center; gap:8px; border:none; text-decoration:none; }
+.btp { background:linear-gradient(135deg,var(--p),var(--s)); color:#fff; box-shadow:0 8px 25px rgba(0,245,255,0.3); }
+.btp:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(0,245,255,0.5); }
+.bts { background:transparent; color:var(--p); border:2px solid rgba(0,245,255,0.3); }
+.bts:hover { background:rgba(0,245,255,0.1); border-color:var(--p); transform:translateY(-3px); }
+.btg { background:linear-gradient(135deg,var(--a),#d97706); color:#000; box-shadow:0 8px 25px rgba(245,158,11,0.3); }
+.btg:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(245,158,11,0.5); }
+.stats { display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin-top:30px; }
+.stt { text-align:center; }
+.stn { font-size:32px; font-weight:900; background:linear-gradient(90deg,var(--p),var(--a)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.stl { font-size:13px; color:#777; margin-top:4px; }
+
+/* IMAGES */
+.img-bx { background:var(--gl); border:1px solid var(--gb); border-radius:16px; overflow:hidden; display:flex; align-items:center; justify-content:center; position:relative; }
+.img-bx img { width:100%; height:100%; object-fit:cover; z-index:2; position:relative; transition:0.5s; }
+.img-bx:hover img { transform:scale(1.05); }
+
+/* ABOUT */
+.ag { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; }
+.aiw { position:relative; }
+.ai { width:100%; max-width:380px; aspect-ratio:1; margin:0 auto; border-radius:20px; overflow:hidden; border:2px solid rgba(0,245,255,0.3); }
+.af { position:absolute; padding:10px 16px; background:rgba(10,10,26,0.9); backdrop-filter:blur(10px); border:1px solid rgba(0,245,255,0.2); border-radius:10px; display:flex; align-items:center; gap:8px; animation:fl 3s infinite; z-index:3; }
+@keyframes fl { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.af:nth-child(2){ top:5px; right:-15px; } .af:nth-child(3){ bottom:20px; left:-15px; animation-delay:1.5s; }
+.af .ic { width:30px; height:30px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:16px; }
+.af .inf h4 { font-size:12px; color:var(--p); margin:0; } .af .inf p { font-size:11px; color:#888; margin:0; }
+.at h3 { font-size:28px; font-weight:900; margin-bottom:12px; background:linear-gradient(90deg,var(--p),var(--a)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.at p { font-size:15px; color:#aaa; line-height:1.9; margin-bottom:12px; }
+.afs { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:15px; }
+.afi { padding:8px 12px; background:rgba(0,245,255,0.05); border:1px solid rgba(0,245,255,0.1); border-radius:8px; font-size:13px; color:#ccc; display:flex; align-items:center; gap:6px; transition:0.3s; }
+.afi:hover { background:rgba(0,245,255,0.1); border-color:var(--p); transform:translateX(-4px); }
+
+/* COURSES */
+.cts { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:30px; }
+.tb { padding:8px 18px; border-radius:8px; background:var(--gl); border:1px solid var(--gb); color:#999; cursor:pointer; font-family:'Cairo'; font-size:13px; font-weight:600; transition:0.3s; }
+.tb:hover, .tb.act { background:linear-gradient(135deg,var(--p),var(--s)); color:#fff; border-color:transparent; box-shadow:0 5px 15px rgba(0,245,255,0.3); }
+.cp { display:none; animation:fu 0.4s; }
+.cp.act { display:block; }
+@keyframes fu { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }
+.cg { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px; }
+.cd { background:var(--gl); border:1px solid var(--gb); border-radius:14px; overflow:hidden; transition:0.4s; position:relative; }
+.cd:hover { transform:translateY(-5px); border-color:rgba(0,245,255,0.3); box-shadow:0 15px 35px rgba(0,0,0,0.3); }
+.cd-img { width:100%; height:160px; overflow:hidden; }
+.cd-img img { width:100%; height:100%; object-fit:cover; transition:0.5s; }
+.cd:hover .cd-img img { transform:scale(1.1); }
+.cd-c { padding:20px; }
+.cd h3 { font-size:18px; color:#fff; margin-bottom:8px; }
+.cd p { font-size:13px; color:#888; line-height:1.7; margin-bottom:8px; }
+.bd { display:inline-block; padding:4px 10px; border-radius:5px; font-size:10px; font-weight:700; }
+.bd-b { background:rgba(16,185,129,0.15); color:var(--g); }
+.bd-i { background:rgba(245,158,11,0.15); color:var(--a); }
+.bd-a { background:rgba(239,68,68,0.15); color:var(--r); }
+.bd-p { background:rgba(168,85,247,0.15); color:var(--pr); }
+.ds { text-align:center; padding-top:20px; }
+
+/* LESSONS */
+.ls { background:var(--gl); border:1px solid var(--gb); border-radius:12px; margin-bottom:12px; overflow:hidden; }
+.lh { padding:15px 18px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; transition:0.3s; }
+.lh:hover { background:rgba(0,245,255,0.03); }
+.lhr { display:flex; align-items:center; gap:12px; }
+.ln { width:35px; height:35px; border-radius:8px; background:linear-gradient(135deg,var(--p),var(--s)); display:flex; align-items:center; justify-content:center; font-weight:900; color:#fff; font-size:14px; }
+.lh h3 { font-size:15px; color:#eee; }
+.ltog { font-size:20px; color:var(--p); transition:0.3s; }
+.ls.op .ltog { transform:rotate(45deg); }
+.lb { max-height:0; overflow:hidden; transition:0.4s; }
+.ls.op .lb { max-height:1500px; }
+.lc { padding:0 18px 18px; }
+.lc p { font-size:14px; color:#aaa; line-height:1.9; margin-bottom:10px; }
+.lc h4 { font-size:15px; color:var(--p); margin:12px 0 8px; }
+.lc ul { list-style:none; padding:0; }
+.lc ul li { padding:6px 10px; margin-bottom:5px; background:rgba(0,245,255,0.03); border-radius:6px; font-size:13px; color:#bbb; display:flex; align-items:center; gap:6px; }
+.hb { padding:12px 15px; background:rgba(0,245,255,0.05); border:1px solid rgba(0,245,255,0.2); border-radius:10px; margin:12px 0; font-size:13px; color:var(--p); line-height:1.7; }
+
+/* GRID LAYOUTS */
+.ig, .sg, .rg { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+.ic2, .sc, .rc { background:var(--gl); border:1px solid var(--gb); border-radius:14px; padding:20px; transition:0.4s; }
+.ic2:hover, .sc:hover, .rc:hover { transform:translateY(-4px); border-color:var(--p); }
+.ii { font-size:35px; margin-bottom:8px; }
+.ic2 h3, .sc h3, .rc h3 { font-size:17px; color:#fff; margin-bottom:6px; }
+.ic2 p, .sc p, .rc p { font-size:13px; color:#888; line-height:1.7; }
+.ss { list-style:none; padding:0; text-align:right; }
+.ss li { display:flex; align-items:flex-start; gap:8px; padding:8px 0; border-bottom:1px solid var(--gb); font-size:13px; color:#bbb; }
+.ss li:last-child { border:none; }
+.sn { width:22px; height:22px; min-width:22px; border-radius:5px; background:linear-gradient(135deg,var(--p),var(--s)); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:900; color:#fff; }
+.rc { text-align:right; position:relative; }
+.rc::after { content:''; position:absolute; top:0; right:0; width:3px; height:100%; background:linear-gradient(var(--p),var(--s)); }
+
+/* CANDLES */
+.cdg { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+.cdc { background:var(--gl); border:1px solid var(--gb); border-radius:12px; padding:15px; text-align:center; transition:0.3s; }
+.cdc:hover { transform:translateY(-3px); border-color:var(--p); }
+.cv { width:40px; height:60px; margin:0 auto 10px; position:relative; }
+.cb { position:absolute; width:14px; left:50%; transform:translateX(-50%); border-radius:2px; }
+.cb.g { background:var(--g); } .cb.r { background:var(--r); }
+.cw { position:absolute; width:2px; left:50%; transform:translateX(-50%); background:#666; }
+.cdc h4 { font-size:14px; color:#fff; margin-bottom:4px; }
+.cdc p { font-size:11px; color:#777; }
+
+/* TICKER */
+.tkr { display:flex; gap:12px; overflow-x:auto; padding:12px 0; scroll-snap-type:x mandatory; }
+.tkr::-webkit-scrollbar { height:3px; } .tkr::-webkit-scrollbar-thumb { background:var(--p); border-radius:3px; }
+.tk { min-width:160px; padding:15px; background:var(--gl); border:1px solid var(--gb); border-radius:10px; text-align:center; scroll-snap-align:start; }
+.tk-s { font-size:12px; color:var(--p); font-weight:700; margin-bottom:4px; }
+.tk-p { font-size:20px; font-weight:900; color:#fff; margin-bottom:4px; }
+.tk-c { font-size:12px; font-weight:700; } .tk-c.u { color:var(--g); } .tk-c.d { color:var(--r); }
+
+/* TEST & FAQ */
+.tg { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
+.tc { background:var(--gl); border:1px solid var(--gb); border-radius:14px; padding:20px; transition:0.3s; }
+.tc:hover { transform:translateY(-4px); border-color:rgba(0,245,255,0.2); }
+.ts { color:var(--a); margin-bottom:8px; }
+.tt { font-size:14px; color:#bbb; line-height:1.8; margin-bottom:12px; font-style:italic; }
+.ta { display:flex; align-items:center; gap:8px; }
+.tav { width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,var(--p),var(--s)); display:flex; align-items:center; justify-content:center; font-size:18px; }
+.tn { font-size:14px; color:#fff; font-weight:700; }
+.tr { font-size:11px; color:#777; }
+.fi { background:var(--gl); border:1px solid var(--gb); border-radius:10px; margin-bottom:10px; overflow:hidden; }
+.fq { padding:14px 16px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-size:14px; font-weight:700; color:#eee; }
+.fq:hover { background:rgba(0,245,255,0.03); }
+.fa { max-height:0; overflow:hidden; transition:0.3s; }
+.fi.op .fa { max-height:200px; }
+.fa p { padding:0 16px 14px; font-size:13px; color:#999; line-height:1.7; }
+.ft { font-size:16px; color:var(--p); transition:0.3s; }
+.fi.op .ft { transform:rotate(45deg); }
+
+/* DOWNLOADS */
+.dg { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+.dc { background:var(--gl); border:1px solid var(--gb); border-radius:12px; padding:16px; display:flex; align-items:center; gap:12px; transition:0.3s; }
+.dc:hover { transform:translateY(-2px); border-color:var(--p); }
+.di { width:42px; height:42px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.dc-inf h3 { font-size:15px; color:#fff; margin-bottom:3px; }
+.dc-inf p { font-size:11px; color:#888; margin-bottom:6px; }
+.db { padding:6px 12px; background:linear-gradient(135deg,var(--p),var(--s)); border:none; border-radius:6px; color:#fff; font-family:'Cairo'; font-size:12px; font-weight:700; cursor:pointer; transition:0.3s; }
+.db:hover { transform:scale(1.05); box-shadow:0 4px 12px rgba(0,245,255,0.3); }
+
+/* CHAT */
+.cw { max-width:800px; margin:0 auto; background:var(--gl); border:1px solid var(--gb); border-radius:16px; overflow:hidden; }
+.ch { padding:12px 16px; background:linear-gradient(135deg,rgba(0,245,255,0.08),rgba(124,58,237,0.08)); border-bottom:1px solid var(--gb); display:flex; align-items:center; gap:10px; }
+.ch-av { width:35px; height:35px; border-radius:8px; background:linear-gradient(135deg,var(--p),var(--s)); display:flex; align-items:center; justify-content:center; font-size:16px; }
+.ch-i h3 { font-size:15px; color:#fff; } .ch-i p { font-size:11px; color:var(--g); margin:0; }
+.cms { height:300px; overflow-y:auto; padding:15px; display:flex; flex-direction:column; gap:10px; }
+.mg { display:flex; gap:8px; max-width:80%; animation:fu 0.3s; }
+.mg.u { align-self:flex-start; } .mg.b { align-self:flex-end; flex-direction:row-reverse; }
+.m-av { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
+.mg.u .m-av { background:linear-gradient(135deg,var(--p),var(--s)); }
+.mg.b .m-av { background:linear-gradient(135deg,var(--a),#d97706); }
+.m-bb { padding:10px 14px; border-radius:14px; font-size:13px; line-height:1.6; }
+.mg.u .m-bb { background:rgba(0,245,255,0.1); border:1px solid rgba(0,245,255,0.2); color:#ddd; }
+.mg.b .m-bb { background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.2); color:#ddd; }
+.ci { padding:12px 16px; border-top:1px solid var(--gb); display:flex; gap:8px; }
+.ci input { flex:1; padding:10px 12px; background:rgba(255,255,255,0.05); border:1px solid var(--gb); border-radius:10px; color:#fff; font-family:'Cairo'; outline:none; }
+.ci input:focus { border-color:var(--p); }
+.cs { padding:10px 16px; background:linear-gradient(135deg,var(--p),var(--s)); border:none; border-radius:10px; color:#fff; font-family:'Cairo'; font-weight:700; cursor:pointer; transition:0.3s; }
+.cs:hover { transform:scale(1.05); }
+
+/* FLOATING AI */
+.aif { position:fixed; bottom:20px; left:20px; width:55px; height:55px; border-radius:50%; background:linear-gradient(135deg,var(--p),var(--s)); border:none; color:#fff; font-size:22px; cursor:pointer; z-index:9999; box-shadow:0 8px 25px rgba(0,245,255,0.4); animation:pf 2s infinite; }
+@keyframes pf { 0%,100%{box-shadow:0 8px 25px rgba(0,245,255,0.4)} 50%{box-shadow:0 8px 40px rgba(0,245,255,0.7), 0 0 0 8px rgba(0,245,255,0.1)} }
+.aiw { position:fixed; bottom:90px; left:20px; width:320px; max-height:450px; background:rgba(10,10,26,0.98); backdrop-filter:blur(20px); border:1px solid rgba(0,245,255,0.2); border-radius:16px; z-index:9998; display:none; flex-direction:column; overflow:hidden; box-shadow:0 15px 35px rgba(0,0,0,0.5); }
+.aiw.sh { display:flex; animation:su 0.3s; }
+@keyframes su { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.aih { padding:12px; background:linear-gradient(135deg,rgba(0,245,255,0.08),rgba(124,58,237,0.08)); border-bottom:1px solid var(--gb); display:flex; justify-content:space-between; align-items:center; }
+.aih-r { display:flex; align-items:center; gap:8px; }
+.aih-av { width:30px; height:30px; border-radius:6px; background:linear-gradient(135deg,var(--p),var(--s)); display:flex; align-items:center; justify-content:center; font-size:14px; }
+.aih h3 { font-size:14px; color:#fff; } .aih p { font-size:10px; color:var(--g); margin:0; }
+.ac { background:none; border:none; color:#888; font-size:18px; cursor:pointer; }
+.aim { flex:1; height:280px; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+.aii { padding:10px 12px; border-top:1px solid var(--gb); display:flex; gap:6px; }
+.aii input { flex:1; padding:8px 10px; background:rgba(255,255,255,0.05); border:1px solid var(--gb); border-radius:8px; color:#fff; font-family:'Cairo'; outline:none; }
+.as { padding:8px 12px; background:linear-gradient(135deg,var(--p),var(--s)); border:none; border-radius:8px; color:#fff; font-family:'Cairo'; font-weight:700; cursor:pointer; }
+
+/* COMMENTS */
+.ccw { max-width:800px; margin:0 auto; }
+.cfm { background:var(--gl); border:1px solid var(--gb); border-radius:14px; padding:16px; margin-bottom:20px; }
+.cfm input, .cfm textarea { width:100%; padding:10px 12px; background:rgba(255,255,255,0.05); border:1px solid var(--gb); border-radius:8px; color:#fff; font-family:'Cairo'; margin-bottom:10px; outline:none; }
+.cfm textarea { min-height:70px; resize:vertical; }
+.cfm input:focus, .cfm textarea:focus { border-color:var(--p); }
+.cl { display:flex; flex-direction:column; gap:12px; }
+.ci2 { background:var(--gl); border:1px solid var(--gb); border-radius:12px; padding:14px; }
+.cih { display:flex; justify-content:space-between; margin-bottom:8px; }
+.cia { display:flex; align-items:center; gap:8px; }
+.cav { width:32px; height:32px; border-radius:8px; background:linear-gradient(135deg,var(--a),var(--s)); display:flex; align-items:center; justify-content:center; font-size:12px; }
+.cnm { font-size:14px; color:#fff; font-weight:700; }
+.cdt { font-size:11px; color:#666; }
+.ctx { font-size:13px; color:#bbb; line-height:1.7; margin-bottom:10px; }
+.cac { display:flex; gap:10px; }
+.cbtn { background:none; border:none; color:#777; font-family:'Cairo'; font-size:12px; cursor:pointer; display:flex; align-items:center; gap:3px; }
+.cbtn:hover { color:var(--p); }
+.rpf { margin-top:10px; padding-top:10px; border-top:1px solid var(--gb); display:none; }
+.rpf.sh { display:block; }
+.rpf input, .rpf textarea { width:100%; padding:8px 10px; background:rgba(255,255,255,0.05); border:1px solid var(--gb); border-radius:6px; color:#fff; font-family:'Cairo'; margin-bottom:6px; outline:none; }
+.rpl { margin-top:8px; padding-right:15px; border-right:2px solid rgba(0,245,255,0.2); display:flex; flex-direction:column; gap:6px; }
+.rpi { padding:6px 8px; background:rgba(0,245,255,0.03); border-radius:6px; font-size:12px; color:#ccc; }
+
+/* CONTACT */
+.cog { display:grid; grid-template-columns:1fr 1fr; gap:30px; }
+.coi h3 { font-size:24px; font-weight:900; background:linear-gradient(90deg,var(--p),var(--a)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
+.coi > p { font-size:14px; color:#888; line-height:1.8; margin-bottom:15px; }
+.cit { display:flex; align-items:center; gap:10px; padding:12px; background:var(--gl); border:1px solid var(--gb); border-radius:10px; margin-bottom:10px; transition:0.3s; }
+.cit:hover { border-color:var(--p); transform:translateX(-4px); }
+.cic { width:38px; height:38px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+.ct h4 { font-size:14px; color:#fff; margin:0 0 2px; } .ct p { font-size:12px; color:#888; margin:0; }
+.cof { background:var(--gl); border:1px solid var(--gb); border-radius:16px; padding:20px; }
+.fg { margin-bottom:12px; }
+.fg label { display:block; font-size:12px; color:#aaa; margin-bottom:4px; font-weight:600; }
+.fg input, .fg select, .fg textarea { width:100%; padding:10px 12px; background:rgba(255,255,255,0.05); border:1px solid var(--gb); border-radius:8px; color:#fff; font-family:'Cairo'; outline:none; }
+.fg textarea { min-height:80px; resize:vertical; }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color:var(--p); }
+
+/* NEWSLETTER & FOOTER */
+.nlw { max-width:550px; margin:0 auto; background:linear-gradient(135deg,rgba(0,245,255,0.05),rgba(124,58,237,0.05)); border:1px solid rgba(0,245,255,0.2); border-radius:16px; padding:30px; text-align:center; }
+.nlw h3 { font-size:22px; color:#fff; margin-bottom:6px; }
+.nlw p { font-size:14px; color:#888; margin-bottom:15px; }
+.nlf { display:flex; gap:8px; }
+.nlf input { flex:1; padding:10px 12px; background:rgba(255,255,255,0.05); border:1px solid var(--gb); border-radius:8px; color:#fff; font-family:'Cairo'; outline:none; }
+.nlf input:focus { border-color:var(--p); }
+
+footer { background:var(--dk); padding:50px 0 25px; border-top:1px solid var(--gb); }
+.fg2 { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:25px; margin-bottom:25px; }
+.fb h3 { font-size:20px; font-weight:900; background:linear-gradient(90deg,var(--p),var(--a)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
+.fb p { font-size:13px; color:#777; line-height:1.8; margin-bottom:12px; }
+.fs { display:flex; gap:8px; }
+.fs a { width:34px; height:34px; border-radius:8px; background:var(--gl); border:1px solid var(--gb); display:flex; align-items:center; justify-content:center; color:#888; text-decoration:none; transition:0.3s; }
+.fs a:hover { background:rgba(0,245,255,0.1); border-color:var(--p); color:var(--p); transform:translateY(-2px); }
+.fc h4 { font-size:14px; color:#fff; margin-bottom:12px; font-weight:700; }
+.fc ul { list-style:none; } .fc ul li { margin-bottom:6px; }
+.fc ul li a { color:#777; text-decoration:none; font-size:13px; transition:0.3s; display:flex; align-items:center; gap:5px; }
+.fc ul li a:hover { color:var(--p); transform:translateX(-4px); }
+.fbt { text-align:center; padding-top:15px; border-top:1px solid var(--gb); font-size:12px; color:#555; }
+
+/* MODAL & LIGHTBOX */
+.mdl { position:fixed; inset:0; z-index:10001; display:flex; align-items:center; justify-content:center; padding:15px; }
+.mdl-ov { position:absolute; inset:0; background:rgba(0,0,0,0.85); backdrop-filter:blur(10px); }
+.mdl-bx { position:relative; background:rgba(10,10,26,0.98); border:1px solid rgba(0,245,255,0.2); border-radius:16px; width:100%; max-width:500px; max-height:75vh; overflow-y:auto; transform:scale(0.9); opacity:0; transition:0.3s; }
+.mdl.sh .mdl-bx { transform:scale(1); opacity:1; }
+.mdl-h { padding:16px; border-bottom:1px solid var(--gb); display:flex; align-items:center; gap:10px; }
+.mdl-ic { width:40px; height:40px; border-radius:10px; background:rgba(0,245,255,0.15); display:flex; align-items:center; justify-content:center; font-size:20px; }
+.mdl-h h3 { font-size:16px; color:#fff; margin:0; } .mdl-h p { font-size:12px; color:#888; margin:2px 0 0; }
+.mdl-cl { position:absolute; top:12px; left:12px; width:28px; height:28px; border-radius:6px; background:var(--gl); border:1px solid var(--gb); color:#888; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:0.3s; }
+.mdl-cl:hover { background:rgba(239,68,68,0.2); color:var(--r); }
+.mdl-fl { padding:12px; }
+.fr { display:flex; align-items:center; gap:10px; padding:10px; background:var(--gl); border:1px solid var(--gb); border-radius:8px; margin-bottom:6px; flex-wrap:wrap; }
+.fr-ic { font-size:22px; }
+.fr-inf { flex:1; } .fr-inf h4 { font-size:13px; color:#fff; margin:0 0 2px; } .fr-inf p { font-size:10px; color:#777; margin:0; }
+.fr-btn { padding:6px 12px; background:linear-gradient(135deg,var(--p),var(--s)); border:none; border-radius:6px; color:#fff; font-family:'Cairo'; font-size:11px; font-weight:700; cursor:pointer; transition:0.3s; }
+.fr-btn:hover { transform:scale(1.05); }
+.fr-pr { width:100%; height:3px; background:rgba(255,255,255,0.05); border-radius:2px; margin-top:5px; overflow:hidden; display:none; }
+.fr-bar { height:100%; background:linear-gradient(90deg,var(--p),var(--g)); width:0%; transition:0.3s; }
+.mdl-f { padding:12px; border-top:1px solid var(--gb); display:flex; gap:8px; justify-content:center; }
+.dla { padding:8px 20px; background:linear-gradient(135deg,var(--a),#d97706); border:none; border-radius:8px; color:#000; font-family:'Cairo'; font-weight:700; cursor:pointer; }
+.dlc { padding:8px 20px; background:var(--gl); border:1px solid var(--gb); border-radius:8px; color:#888; font-family:'Cairo'; cursor:pointer; }
+
+.lbx { position:fixed; inset:0; background:rgba(0,0,0,0.95); backdrop-filter:blur(20px); z-index:10002; display:none; align-items:center; justify-content:center; padding:15px; }
+.lbx.act { display:flex; animation:fu 0.3s; }
+.lbx img { max-width:90%; max-height:85vh; border-radius:12px; box-shadow:0 15px 40px rgba(0,0,0,0.6); }
+.lb-cl { position:absolute; top:15px; right:15px; width:38px; height:38px; border-radius:50%; background:var(--gl); border:1px solid var(--gb); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.lb-nv { position:absolute; top:50%; transform:translateY(-50%); width:35px; height:35px; border-radius:50%; background:var(--gl); border:1px solid var(--gb); color:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+.lb-pr { left:15px; } .lb-nx { right:15px; }
+.lb-ct { position:absolute; bottom:15px; color:#888; font-size:12px; }
+
+/* NOTIF & BACKTOP & VISITOR */
+.ntf { position:fixed; top:80px; right:15px; padding:12px 16px; background:rgba(10,10,26,0.95); border:1px solid rgba(0,245,255,0.3); border-radius:10px; color:#fff; font-size:13px; z-index:10003; display:flex; align-items:center; gap:6px; transform:translateX(120%); transition:0.4s; box-shadow:0 8px 25px rgba(0,0,0,0.4); }
+.ntf.sh { transform:translateX(0); }
+.btt { position:fixed; bottom:20px; right:20px; width:40px; height:40px; border-radius:10px; background:linear-gradient(135deg,var(--p),var(--s)); border:none; color:#fff; font-size:18px; cursor:pointer; z-index:999; opacity:0; visibility:hidden; transition:0.3s; box-shadow:0 5px 15px rgba(0,245,255,0.3); }
+.btt.sh { opacity:1; visibility:visible; }
+.btt:hover { transform:translateY(-3px); }
+.vst { position:fixed; top:15px; left:15px; background:rgba(10,10,26,0.9); border:1px solid rgba(245,158,11,0.3); border-radius:10px; padding:8px 14px; z-index:1000; display:flex; align-items:center; gap:8px; backdrop-filter:blur(10px); }
+.vst-ic { font-size:18px; }
+.vst-txt { font-size:12px; color:#aaa; }
+.vst-num { font-size:16px; font-weight:900; color:var(--a); }
+
+/* ANIM */
+.an { opacity:0; transform:translateY(25px); transition:0.5s; }
+.an.vs { opacity:1; transform:translateY(0); }
+.pbar { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,var(--p),var(--a),var(--s)); z-index:10004; transition:0.1s; }
+
+/* RESPONSIVE */
+@media(max-width:1024px){ .ag{grid-template-columns:1fr} .cog{grid-template-columns:1fr} .fg2{grid-template-columns:1fr 1fr} }
+@media(max-width:768px){
+  .nav{padding:10px 15px} .nv{display:none} .nb{display:block}
+  .nv.sh{display:flex; flex-direction:column; position:absolute; top:100%; left:0; right:0; background:rgba(5,5,16,0.98); backdrop-filter:blur(15px); padding:12px; gap:4px; border-bottom:1px solid rgba(0,245,255,0.1)}
+  section{padding:50px 0} .hero{padding:80px 15px 50px} .stats{gap:15px} .stn{font-size:26px}
+  .cg{grid-template-columns:1fr} .fg2{grid-template-columns:1fr} .nlf{flex-direction:column}
+  .aiw{width:calc(100% - 25px); left:12px; bottom:85px} .lbx img{max-height:70vh}
+  .af{display:none} .vst{top:10px; left:10px; padding:6px 10px} .vst-num{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="pbar" id="pb"></div>
+
+<!-- VISITOR COUNTER -->
+<div class="vst" id="vst">
+  <span class="vst-ic">👥</span>
+  <span class="vst-txt">الزوار:</span>
+  <span class="vst-num" id="vc">0</span>
+</div>
+
+<!-- LOADER -->
+<div id="ld"><div class="lr"></div><div class="lt">جاري تحميل عالم التداول...</div></div>
+
+<!-- PARTICLES -->
+<div id="pts"></div>
+
+<!-- NOTIFICATION -->
+<div class="ntf" id="ntf"><span>✅</span><span id="ntxt"></span></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#home" class="nl"><div class="ni">ع.س</div><span class="nt">عزالدين سلمان</span></a>
+  <ul class="nv" id="nv">
+    
+    <li><a href="#home" class="act">الرئيسية</a></li>
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#courses">الدورات</a></li>
+    <li><a href="#lessons">الدروس</a></li>
+    <li><a href="#indicators">المؤشرات</a></li>
+    <li><a href="#strategies">الاستراتيجيات</a></li>
+    <li><a href="#chat">المحادثة</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+  <button class="nb" onclick="tm()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1611974765270-ca1258634369?w=1920&q=80" alt="Trading Background"></div>
+  <div class="hc">
+    <div class="hb"><span class="dot"></span>منصة تعليمية متكاملة</div>
+    <h1 class="ht"><span class="gr">عزالدين سلمان</span><br>عالم التداول الاحترافي</h1>
+    <p class="hs">من الصفر إلى الاحتراف في الأسواق المالية </p>
+    <p class="hd">اكتشف أسرار التداول مع عزالدين سلمان. تعلم التحليل الفني والأساسي، إدارة رأس المال، وأهم الاستراتيجيات المربحة في مكان واحد.</p>
+    <div class="hbts">
+      <a href="#courses" class="bt btp">🚀 ابدأ التعلم</a>
+      <a href="#chat" class="bt bts">💬 تحدث مع الذكي</a>
+      <a href="https://wa.me/964773806895" target="_blank" class="bt btg">📱 واتساب: 773806895</a>
+    </div>
+    <div class="stats">
+      <div class="stt"><div class="stn" data-t="5200">0</div><div class="stl">متدرب</div></div>
+      <div class="stt"><div class="stn" data-t="150">0</div><div class="stl">درس</div></div>
+      <div class="stt"><div class="stn" data-t="50">0</div><div class="stl">استراتيجية</div></div>
+      <div class="stt"><div class="stn" data-t="99">0</div><div class="stl">% رضا</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="ctn">
+    <div class="sh an">
+      <div class="sb">👤 تعرف علينا</div>
+      <h2 class="st"><span class="hl">من هو عزالدين سلمان؟</span></h2>
+    </div>
+    <div class="ag an">
+      <div class="aiw">
+        <!-- تم تعديل مسار الصورة الشخصية -->
+        <div class="img-bx ai"><img src="assets/img/1777504232.png" alt="عزالدين سلمان"></div>
+        <div class="af"><div class="ic" style="background:rgba(16,185,129,0.15)">📊</div><div class="inf"><h4>+10 سنوات</h4><p>خبرة تداول</p></div></div>
+        <div class="af"><div class="ic" style="background:rgba(245,158,11,0.15)">🏆</div><div class="inf"><h4>+5000 متدرب</h4><p>تم تدريبهم</p></div></div>
+      </div>
+      <div class="at">
+        <h3>عزالدين سلمان</h3>
+        <p>متداول محترف بخبرة تمتد لأكثر من 10 سنوات في الأسواق المالية العالمية.</p>
+        <div class="afs">
+          <div class="afi">📈 التحليل الفني</div><div class="afi"> إدارة المحافظ</div>
+          <div class="afi">🔍 التحليل الأساسي</div><div class="afi">🛡️ إدارة المخاطر</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<!-- تم إضافة الخلفية المطلوبة في الـ Style الخاص بالقسم -->
+<section class="sec" id="courses" style="background-image: url('assets/img/IMG-20250725-WA0007 - نسخة.jpg'); background-size: cover; background-position: center; position: relative;">
+  <!-- طبقة تعتيم اختيارية لجعل النص واضحاً فوق الخلفية -->
+  <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 1;"></div>
+  
+  <div class="ctn" style="position: relative; z-index: 2;">
+    <div class="sh an"><div class="sb">📚 الدورات</div><h2 class="st">تعلم <span class="hl">التداول من الصفر</span></h2></div>
+    
+    <div class="cts an">
+      <button class="tb act" onclick="tc('bg',this)">🌱 المبتدئ</button>
+      <button class="tb" onclick="tc('md',this)"> المتوسط</button>
+      <button class="tb" onclick="tc('ad',this)"> المتقدم</button>
+      <button class="tb" onclick="tc('pr',this)"> المحترف</button>
+    </div>
+
+    <div class="an">
+      <!-- مثال: كورس المحترف مع فيديو وصورة محلية -->
+      <div class="cp" id="p-pr">
+        <div class="cg">
+          <!-- بطاقة فيديو تعليمي -->
+          <div class="cd">
+            <div class="cd-img">
+               <video width="100%" poster="assets/img/1777504215.png" controls>
+                  <source src="assets/videos/lecture1.mp4" type="video/mp4">
+               </video>
+            </div>
+            <div class="cd-c"><h3>التداول الخوارزمي</h3><p>شاهد شرح برمجة الروبوتات.</p><span class="bd bd-p">فيديو تعليمي</span></div>
+          </div>
+
+          <!-- بطاقة صورة محلية -->
+          <div class="cd">
+            <div class="cd-img"><img src="assets/img/1777504221.png" alt="تحليل"></div>
+            <div class="cd-c"><h3>استراتيجيات متقدمة</h3><p>شرح بالصور لأدوات التحليل.</p><span class="bd bd-p">محترف</span></div>
+          </div>
+        </div>
+        <div class="ds"><button class="bt btg" onclick="dlc('pr')">📦 تحميل الكورس الكامل</button></div>
+      </div>
+      
+      <!-- بقية الكورسات (مبتدئ/متوسط) اتبع نفس النمط لتغيير الصور -->
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="sec" id="courses" style="background:var(--d)">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">📚 الدورات</div><h2 class="st">تعلم <span class="hl">التداول من الصفر</span></h2></div>
+    <div class="cts an">
+      <button class="tb act" onclick="tc('bg',this)">🌱 المبتدئ</button>
+      <button class="tb" onclick="tc('md',this)"> المتوسط</button>
+      <button class="tb" onclick="tc('ad',this)"> المتقدم</button>
+      <button class="tb" onclick="tc('pr',this)"> المحترف</button>
+    </div>
+    <div class="an">
+      <div class="cp act" id="p-bg">
+        <div class="cg">
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80" alt="مبتدئ"></div><div class="cd-c"><h3>مقدمة في التداول</h3><p>تعرف على أساسيات الأسواق وأنواعها.</p><span class="bd bd-b">مبتدئ</span></div></div>
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&q=80" alt="شموع"></div><div class="cd-c"><h3>الشموع اليابانية</h3><p>قراءة الشموع وأنماطها الأساسية.</p><span class="bd bd-b">مبتدئ</span></div></div>
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1611974765270-ca1258634369?w=600&q=80" alt="اتجاهات"></div><div class="cd-c"><h3>الاتجاهات والدعم</h3><p>فهم الاتجاهات ورسم المستويات.</p><span class="bd bd-b">مبتدئ</span></div></div>
+        </div>
+        <div class="ds"><button class="bt btg" onclick="dlc('bg')">📦 تحميل الكورس الكامل</button></div>
+      </div>
+      <div class="cp" id="p-md">
+        <div class="cg">
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1611974765270-ca1258634369?w=600&q=80" alt="مؤشرات"></div><div class="cd-c"><h3>المؤشرات الفنية</h3><p>RSI, MACD, Bollinger Bands.</p><span class="bd bd-i">متوسط</span></div></div>
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&q=80" alt="أنماط"></div><div class="cd-c"><h3>أنماط الرسم البياني</h3><p>الرأس والكتفين، المثلثات.</p><span class="bd bd-i">متوسط</span></div></div>
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80" alt="فيبوناتشي"></div><div class="cd-c"><h3>فيبوناتشي</h3><p>نسب التصحيح والامتداد.</p><span class="bd bd-i">متوسط</span></div></div>
+        </div>
+        <div class="ds"><button class="bt btg" onclick="dlc('md')">📦 تحميل الكورس الكامل</button></div>
+      </div>
+      <div class="cp" id="p-ad">
+        <div class="cg">
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1611974765270-ca1258634369?w=600&q=80" alt="إليوت"></div><div class="cd-c"><h3>موجات إليوت</h3><p>تحليل الدورات السوقية.</p><span class="bd bd-a">متقدم</span></div></div>
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&q=80" alt="نفس"></div><div class="cd-c"><h3>علم نفس التداول</h3><p>التحكم في المشاعر والانضباط.</p><span class="bd bd-a">متقدم</span></div></div>
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80" alt="رأس مال"></div><div class="cd-c"><h3>إدارة رأس المال</h3><p>حماية رأس المال وتعظيم الأرباح.</p><span class="bd bd-a">متقدم</span></div></div>
+        </div>
+        <div class="ds"><button class="bt btg" onclick="dlc('ad')">📦 تحميل الكورس الكامل</button></div>
+      </div>
+      <div class="cp" id="p-pr">
+        <div class="cg">
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1611974765270-ca1258634369?w=600&q=80" alt="خوارزمي"></div><div class="cd-c"><h3>التداول الخوارزمي</h3><p>برمجة الروبوتات والاختبار.</p><span class="bd bd-p">محترف</span></div></div>
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=600&q=80" alt="أساسي"></div><div class="cd-c"><h3>التحليل الأساسي</h3><p>البيانات الاقتصادية وتأثيرها.</p><span class="bd bd-p">محترف</span></div></div>
+          <div class="cd"><div class="cd-img"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=600&q=80" alt="استراتيجيات"></div><div class="cd-c"><h3>استراتيجيات متقدمة</h3><p>سكالبنج، سوينج، بوزيشن.</p><span class="bd bd-p">محترف</span></div></div>
+        </div>
+        <div class="ds"><button class="bt btg" onclick="dlc('pr')">📦 تحميل الكورس الكامل</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section class="sec" id="lessons">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">📝 الدروس</div><h2 class="st">دروس <span class="hl">مفصلة وشاملة</span></h2></div>
+    <div class="an">
+      <div class="ls"><div class="lh" onclick="tl(this)"><div class="lhr"><div class="ln">1</div><h3>ما هو التداول؟</h3></div><span class="ltog">+</span></div><div class="lb"><div class="lc"><p>التداول هو عملية شراء وبيع الأصول المالية لتحقيق الربح من تغيرات الأسعار.</p><h4>📊 أنواع الأسواق:</h4><ul><li>الفوركس (أكبر سوق مالي)</li><li>الأسهم (حصص في شركات)</li><li>السلع والعملات الرقمية</li></ul><div class="hb">💡 التداول يركز على الأرباح قصيرة المدى، بينما الاستثمار يركز على النمو طويل المدى.</div></div></div></div>
+      <div class="ls"><div class="lh" onclick="tl(this)"><div class="lhr"><div class="ln">2</div><h3>الشموع اليابانية</h3></div><span class="ltog">+</span></div><div class="lb"><div class="lc"><p>كل شمعة تمثل حركة السعر خلال فترة محددة. تتكون من جسم وذيول.</p><h4>🕯️ أهم الأنماط:</h4><ul><li>المطرقة (انعكاس صاعد)</li><li>النجمة المسائية (انعكاس هابط)</li><li>الابتلاع (إشارة قوية)</li></ul><div class="hb">⚠️ لا تعتمد على نمط واحد. انتظر التأكيد من حجم التداول والمؤشرات الأخرى.</div></div></div></div>
+      <div class="ls"><div class="lh" onclick="tl(this)"><div class="lhr"><div class="ln">3</div><h3>الدعم والمقاومة</h3></div><span class="ltog">+</span></div><div class="lb"><div class="lc"><p>الدعم: مستوى يتوقع توقف الهبوط. المقاومة: مستوى يتوقع توقف الصعود.</p><h4>🎯 كيفية الرسم:</h4><ul><li>ابحث عن نقاط التحول المتكررة</li><li>اربط القمم والقيعان</li><li>المستويات النفسية مهمة</li></ul><div class="hb">🔁 عند كسر الدعم يتحول لمقاومة، وعند كسر المقاومة يتحول لدعم.</div></div></div></div>
+      <div class="ls"><div class="lh" onclick="tl(this)"><div class="lhr"><div class="ln">4</div><h3>إدارة المخاطر</h3></div><span class="ltog">+</span></div><div class="lb"><div class="lc"><p>إدارة المخاطر هي العامل الأهم الذي يميز الناجح عن الخاسر.</p><ul><li>لا تخاطر بأكثر من 1-2% من رأس المال</li><li>ضع وقف خسارة دائماً</li><li>نسبة العائد للمخاطرة 1:2 على الأقل</li></ul><div class="hb">⚠️ التداول بدون وقف خسارة مثل القيادة بدون فرامل!</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INDICATORS -->
+<section class="sec" id="indicators" style="background:var(--d)">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">📊 المؤشرات</div><h2 class="st">أهم <span class="hl">المؤشرات الفنية</span></h2></div>
+    <div class="ig an">
+      <div class="ic2"><div class="ii">📈</div><h3>المتوسطات المتحركة</h3><p>تحدد الاتجاه العام. تقاطع 50 و 200 يعطي إشارات قوية.</p></div>
+      <div class="ic2"><div class="ii">💪</div><h3>RSI</h3><p>فوق 70 تشبع شرائي، تحت 30 تشبع بيعي. يقيس الزخم.</p></div>
+      <div class="ic2"><div class="ii">📉</div><h3>MACD</h3><p>يقيس التقارب والتباعد. تقاطع الخطوط يعطي إشارات دخول/خروج.</p></div>
+      <div class="ic2"><div class="ii">🎯</div><h3>بولينجر باند</h3><p>يقيس التقلب. الانضغاط يتبعه انفجار سعري قوي.</p></div>
+      <div class="ic2"><div class="ii"></div><h3>فيبوناتشي</h3><p>نسب 38.2%، 50%، 61.8% لتحديد الارتدادات المحتملة.</p></div>
+      <div class="ic2"><div class="ii">📊</div><h3>الحجم</h3><p>يؤكد قوة الاتجاه. ارتفاع السعر مع حجم ضعيف = تحذير.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STRATEGIES -->
+<section class="sec" id="strategies">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">🎯 الاستراتيجيات</div><h2 class="st">استراتيجيات <span class="hl">مربحة</span></h2></div>
+    <div class="sg an">
+      <div class="sc"><h3>🏃 السكالبنج</h3><p>تداول سريع على دقائق لتحقيق أرباح صغيرة متعددة.</p><ul class="ss"><li><span class="sn">1</span>فريم 1-5 دقائق</li><li><span class="sn">2</span>الدخول عند الدعم/المقاومة</li><li><span class="sn">3</span>هدف 5-10 نقاط، وقف 3-5</li><li><span class="sn">4</span>5-10 صفقات يومياً</li></ul></div>
+      <div class="sc"><h3>🌊 السوينج</h3><p>الاحتفاظ بالصفقات لعدة أيام لالتقاط موجات السعر.</p><ul class="ss"><li><span class="sn">1</span>فريم 4 ساعات ويومي</li><li><span class="sn">2</span>تحديد الاتجاه بـ MA200</li><li><span class="sn">3</span>انتظار الارتداد مع تأكيد</li><li><span class="sn">4</span>نسبة عائد 1:2 أو أكثر</li></ul></div>
+      <div class="sc"><h3>🏔️ الاختراق</h3><p>الدخول عند كسر مستويات قوية مع تأكيد الحجم.</p><ul class="ss"><li><span class="sn">1</span>تحديد المستويات الرئيسية</li><li><span class="sn">2</span>انتظار كسر قوي بحجم عالي</li><li><span class="sn">3</span>الدخول عند إعادة الاختبار</li><li><span class="sn">4</span>وقف تحت المستوى المكسور</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- RISK -->
+<section class="sec" id="risk" style="background:var(--d)">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">🛡️ المخاطر</div><h2 class="st">قواعد <span class="hl">إدارة المخاطر</span></h2></div>
+    <div class="rg an">
+      <div class="rc"><h3>📏 قاعدة 1-2%</h3><p>لا تخاطر بأكثر من 1-2% من رأس مالك في صفقة واحدة.</p></div>
+      <div class="rc"><h3>🎯 وقف الخسارة</h3><p>ضع أمر وقف خسارة لكل صفقة بدون استثناء.</p></div>
+      <div class="rc"><h3>️ العائد للمخاطرة</h3><p>لا تدخل صفقة إلا إذا كانت النسبة 1:2 على الأقل.</p></div>
+      <div class="rc"><h3>🔄 لا تضاعف الخسائر</h3><p>عند الخسارة خذ راحة، راجع خطأك، ثم عد بتأني.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CANDLES -->
+<section class="sec" id="candles">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">🕯️ الأنماط</div><h2 class="st">أهم <span class="hl">أنماط الشموع</span></h2></div>
+    <div class="cdg an">
+      <div class="cdc"><div class="cv"><div class="cw" style="top:0;height:100%"></div><div class="cb g" style="top:60%;height:30%"></div></div><h4>المطرقة</h4><p>انعكاس صاعد</p></div>
+      <div class="cdc"><div class="cv"><div class="cw" style="top:0;height:100%"></div><div class="cb r" style="top:10%;height:30%"></div></div><h4>الرجل المشنوق</h4><p>انعكاس هابط</p></div>
+      <div class="cdc"><div class="cv"><div class="cw" style="top:0;height:30%"></div><div class="cb g" style="top:20%;height:60%"></div></div><h4>الابتلاع الصاعد</h4><p>شراء قوي</p></div>
+      <div class="cdc"><div class="cv"><div class="cw" style="top:0;height:30%"></div><div class="cb r" style="top:20%;height:60%"></div></div><h4>الابتلاع الهابط</h4><p>بيع قوي</p></div>
+      <div class="cdc"><div class="cv"><div class="cw" style="top:0;height:50%"></div><div class="cb g" style="top:40%;height:20%"></div></div><h4>الدوجي</h4><p>تردد السوق</p></div>
+      <div class="cdc"><div class="cv"><div class="cw" style="top:0;height:20%"></div><div class="cb g" style="top:10%;height:70%"></div></div><h4>الشمعة القوية</h4><p>زخم صاعد</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<section class="sec" id="market" style="background:var(--d)">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">📈 الأسواق</div><h2 class="st">أسعار <span class="hl">حية (تجريبية)</span></h2></div>
+    <div class="tkr an">
+      <div class="tk"><div class="tk-s">EUR/USD</div><div class="tk-p" id="t1">1.0876</div><div class="tk-c u">+0.25%</div></div>
+      <div class="tk"><div class="tk-s">GBP/USD</div><div class="tk-p" id="t2">1.2654</div><div class="tk-c u">+0.18%</div></div>
+      <div class="tk"><div class="tk-s">USD/JPY</div><div class="tk-p" id="t3">154.32</div><div class="tk-c d">-0.12%</div></div>
+      <div class="tk"><div class="tk-s">GOLD</div><div class="tk-p" id="t4">2,345</div><div class="tk-c u">+0.85%</div></div>
+      <div class="tk"><div class="tk-s">BTC</div><div class="tk-p" id="t5">67,450</div><div class="tk-c u">+2.34%</div></div>
+      <div class="tk"><div class="tk-s">OIL</div><div class="tk-p" id="t6">78.45</div><div class="tk-c d">-0.56%</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="sec" id="test">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">⭐ الآراء</div><h2 class="st">ماذا يقول <span class="hl">متدربونا</span></h2></div>
+    <div class="tg an">
+      <div class="tc"><div class="ts">⭐⭐⭐⭐⭐</div><p class="tt">"تعلمت من الصفر وأصبحت أفهم الشارتات بوضوح. محتوى عربي ممتاز وشروحات عملية."</p><div class="ta"><div class="tav"></div><div><div class="tn">أحمد محمد</div><div class="tr">متداول فوركس</div></div></div></div>
+      <div class="tc"><div class="ts">⭐⭐⭐⭐⭐</div><p class="tt">"علم النفس وإدارة المخاطر غيرت تداولاتي تماماً. أصبحت أكثر انضباطاً وربحية."</p><div class="ta"><div class="tav">👤</div><div><div class="tn">سارة علي</div><div class="tr">متداولة أسهم</div></div></div></div>
+      <div class="tc"><div class="ts">⭐⭐⭐⭐⭐</div><p class="tt">"استراتيجية السوينج حققت لي أرباحاً ثابتة. الشرح واضح والأمثلة واقعية."</p><div class="ta"><div class="tav">👤</div><div><div class="tn">خالد عبدالله</div><div class="tr">متداول كريبتو</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="background:var(--d)">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">❓ الأسئلة</div><h2 class="st">أسئلة <span class="hl">شائعة</span></h2></div>
+    <div class="an" style="max-width:800px;margin:0 auto">
+      <div class="fi" onclick="tf(this)"><div class="fq"><span>ما الحد الأدنى لبدء التداول؟</span><span class="ft">+</span></div><div class="fa"><p>يمكنك البدء بـ 100-500$ في الحسابات الصغيرة، لكن يُنصح بـ 1000$ كحد أدنى لتطبيق إدارة المخاطر بشكل صحيح.</p></div></div>
+      <div class="fi" onclick="tf(this)"><div class="fq"><span>هل التداول مضمون الربح؟</span><span class="ft">+</span></div><div class="fa"><p>لا، التداول يحمل مخاطر حقيقية. التعلم، التدريب التجريبي، وإدارة المخاطر هي أساس النجاح.</p></div></div>
+      <div class="fi" onclick="tf(this)"><div class="fq"><span>كم من الوقت لأصبح محترفاً؟</span><span class="ft">+</span></div><div class="fa"><p>من 6 أشهر إلى سنتين حسب الجهد والالتزام. الاستمرارية والانضباط هما المفتاح.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section class="sec" id="downloads">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">📥 الملفات</div><h2 class="st">ملفات <span class="hl">تعليمية</span></h2></div>
+    <div class="dg an">
+      <div class="dc"><div class="di" style="background:rgba(239,68,68,0.15)">📕</div><div class="dc-inf"><h3>كتاب الأساسيات</h3><p>دليل شامل للمبتدئين</p><button class="db" onclick="ntf('📕 جاري التحميل...')">تحميل PDF</button></div></div>
+      <div class="dc"><div class="di" style="background:rgba(0,245,255,0.15)">📗</div><div class="dc-inf"><h3>أنماط الشموع</h3><p>دليل مصور</p><button class="db" onclick="ntf(' جاري التحميل...')">تحميل PDF</button></div></div>
+      <div class="dc"><div class="di" style="background:rgba(245,158,11,0.15)">📘</div><div class="dc-inf"><h3>يوميات التداول</h3><p>قالب Excel</p><button class="db" onclick="ntf('📘 جاري التحميل...')">تحميل Excel</button></div></div>
+      <div class="dc"><div class="di" style="background:rgba(168,85,247,0.15)">📔</div><div class="dc-inf"><h3>قائمة المصطلحات</h3><p>200 مصطلح مع تعريف</p><button class="db" onclick="ntf('📔 جاري التحميل...')">تحميل PDF</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHAT -->
+<section class="sec" id="chat" style="background:var(--d)">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">💬 المحادثة</div><h2 class="st">تحدث مع <span class="hl">الوكيل الذكي</span></h2></div>
+    <div class="cw an">
+      <div class="ch"><div class="ch-av">🤖</div><div class="ch-i"><h3>مساعد عزالدين الذكي</h3><p>● متصل الآن</p></div></div>
+      <div class="cms" id="cms"><div class="mg b"><div class="m-av">🤖</div><div class="m-bb">مرحباً! 👋 اسألني أي شيء عن التداول وسأجيبك فوراً. 📊</div></div></div>
+      <div class="ci"><input type="text" id="cin" placeholder="اكتب سؤالك..." onkeypress="if(event.key==='Enter')sc()"><button class="cs" onclick="sc()">إرسال 📤</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENTS -->
+<section class="sec" id="comments">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">💭 التعليقات</div><h2 class="st">شارك <span class="hl">رأيك</span></h2></div>
+    <div class="ccw an">
+      <div class="cfm"><input type="text" id="cn" placeholder="اسمك..."><textarea id="ctx" placeholder="اكتب تعليقك..."></textarea><button class="bt btp" onclick="ac()" style="width:100%;justify-content:center">إرسال التعليق 📤</button></div>
+      <div class="cl" id="cl"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" style="background:var(--d)">
+  <div class="ctn">
+    <div class="sh an"><div class="sb">📞 التواصل</div><h2 class="st">تواصل مع <span class="hl">عزالدين</span></h2></div>
+    <div class="cog an">
+      <div class="coi">
+        <h3>معلومات التواصل</h3>
+        <p>نحن هنا لمساعدتك في رحلتك التداولية.</p>
+        <div class="cit"><div class="cic" style="background:rgba(37,211,102,0.15)">📱</div><div class="ct"><h4>واتساب</h4><p>+964 773 806 895</p></div></div>
+        <div class="cit"><div class="cic" style="background:rgba(0,245,255,0.15)">📧</div><div class="ct"><h4>البريد</h4><p>ezaldin.salman@gmail.com</p></div></div>
+        <div class="cit"><div class="cic" style="background:rgba(124,58,237,0.15)">⏰</div><div class="ct"><h4>العمل</h4><p>24/7 متاح دائماً</p></div></div>
+        <a href="https://wa.me/964773806895" target="_blank" class="bt btg" style="justify-content:center">📱 تواصل عبر الواتساب</a>
+      </div>
+      <div class="cof">
+        <h3 style="color:#fff;font-size:18px;margin-bottom:15px">أرسل رسالة</h3>
+        <div class="fg"><label>الاسم</label><input type="text" id="con"></div>
+        <div class="fg"><label>البريد</label><input type="email" id="coem"></div>
+        <div class="fg"><label>الموضوع</label><select id="cos"><option>استفسار عام</option><option>الدورات</option><option>استشارة</option></select></div>
+        <div class="fg"><label>الرسالة</label><textarea id="com"></textarea></div>
+        <button class="bt btp" onclick="sco()" style="width:100%;justify-content:center">إرسال 📤</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="sec">
+  <div class="nlw an">
+    <h3>📬 اشترك في النشرة البريدية</h3>
+    <p>احصل على آخر الدروس والاستراتيجيات مباشرة</p>
+    <div class="nlf"><input type="email" id="nle" placeholder="بريدك الإلكتروني..."><button class="bt btg" onclick="snl()">اشتراك ✉️</button></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ctn">
+    <div class="fg2">
+      <div class="fb"><h3>عزالدين سلمان</h3><p>منصة تعليمية متكاملة لتعلم التداول من الصفر إلى الاحتراف. محتوى عربي عالي الجودة.</p><div class="fs"><a href="https://wa.me/964773806895">📱</a><a href="mailto:ezaldin.salman@gmail.com"></a><a href="#">▶️</a><a href="#">✈️</a></div></div>
+      <div class="fc"><h4>روابط</h4><ul><li><a href="#home">الرئيسية</a></li><li><a href="#about">من نحن</a></li><li><a href="#courses">الدورات</a></li><li><a href="#lessons">الدروس</a></li></ul></div>
+      <div class="fc"><h4>المزيد</h4><ul><li><a href="#indicators">المؤشرات</a></li><li><a href="#strategies">الاستراتيجيات</a></li><li><a href="#risk">المخاطر</a></li><li><a href="#downloads">الملفات</a></li></ul></div>
+      <div class="fc"><h4>تواصل</h4><ul><li><a href="https://wa.me/964773806895">واتساب: 773806895</a></li><li><a href="mailto:ezaldin.salman@gmail.com">البريد الإلكتروني</a></li><li><a href="#chat">المحادثة الذكية</a></li></ul></div>
+    </div>
+    <div class="fbt">© 2026 عزالدين سلمان - جميع الحقوق محفوظة ❤️ | تطوير: الذكاء الاصطناعي</div>
+  </div>
+</footer>
+
+<!-- BUTTONS & MODALS -->
+<button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button class="aif" id="aif" onclick="ta()">🤖</button>
+
+<div class="aiw" id="aiw">
+  <div class="aih"><div class="aih-r"><div class="aih-av">🤖</div><div><h3>مساعد عزالدين</h3><p>● متصل</p></div></div><button class="ac" onclick="ta()">✕</button></div>
+  <div class="aim" id="aim"><div class="mg b"><div class="m-av">🤖</div><div class="m-bb">مرحباً! 👋 اسألني عن التداول وسأجيبك فوراً.</div></div></div>
+  <div class="aii"><input type="text" id="aii" placeholder="اكتب سؤالك..." onkeypress="if(event.key==='Enter')sa()"><button class="as" onclick="sa()">إرسال</button></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lbx" id="lbx"><img src="" id="lbi"><button class="lb-cl" onclick="cl()">✕</button><button class="lb-nv lb-pr" onclick="ch(-1)">❮</button><button class="lb-nv lb-nx" onclick="ch(1)">❯</button><div class="lb-ct" id="lbc"></div></div>
+
+<script>
+// ===== LOADER =====
+window.onload=()=>setTimeout(()=>document.getElementById('ld').classList.add('h'),1200);
+
+// ===== PARTICLES =====
+const pts=document.getElementById('pts'),cols=['#00f5ff','#7c3aed','#f59e0b','#10b981'];
+for(let i=0;i<20;i++){const p=document.createElement('div');p.className='pt';const s=Math.random()*4+2;p.style.cssText=`width:${s}px;height:${s}px;background:${cols[i%4]};left:${Math.random()*100}%;animation-duration:${Math.random()*12+8}s;animation-delay:${Math.random()*8}s`;pts.appendChild(p);}
+
+// ===== VISITOR COUNTER =====
+let vc=parseInt(localStorage.getItem('ez_vc')||'1240');
+vc++; localStorage.setItem('ez_vc',vc);
+document.getElementById('vc').textContent=vc.toLocaleString();
+
+// ===== NAV & SCROLL =====
+const nav=document.getElementById('nav'),btt=document.getElementById('btt'),pb=document.getElementById('pb');
+window.onscroll=()=>{
+  nav.classList.toggle('sc',scrollY>50);btt.classList.toggle('sh',scrollY>300);
+  pb.style.width=(scrollY/(document.body.scrollHeight-innerHeight))*100+'%';
+  document.querySelectorAll('.nv a').forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)a.classList.toggle('act',s.offsetTop<=scrollY+100);});
+};
+
+// ===== MOBILE NAV =====
+function tm(){document.getElementById('nv').classList.toggle('sh');}
+
+// ===== COUNTERS =====
+const oc=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting){const c=e.target,t=+c.dataset.t;let cur=0;const step=t/50;const tm=setInterval(()=>{cur+=step;if(cur>=t){cur=t;clearInterval(tm)}c.textContent=Math.floor(cur)+(t===99?'%':'+');},20);oc.unobserve(c);}})},{threshold:0.5});
+document.querySelectorAll('.stn').forEach(c=>oc.observe(c));
+
+// ===== ANIM ON SCROLL =====
+const oa=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vs')})},{threshold:0.1});
+document.querySelectorAll('.an').forEach(e=>oa.observe(e));
+
+// ===== COURSE TABS =====
+function tc(id,b){document.querySelectorAll('.tb').forEach(t=>t.classList.remove('act'));document.querySelectorAll('.cp').forEach(p=>p.classList.remove('act'));b.classList.add('act');document.getElementById('p-'+id).classList.add('act');}
+
+// ===== LESSONS & FAQ =====
+function tl(h){h.closest('.ls').classList.toggle('op');}
+function tf(i){i.classList.toggle('op');}
+
+// ===== TICKER SIM =====
+setInterval(()=>{['t1','t2','t3','t4','t5','t6'].forEach(id=>{const el=document.getElementById(id);if(!el)return;let v=parseFloat(el.textContent.replace(',',''));v+=(Math.random()-0.5)*v*0.004;el.textContent=v>1000?v.toLocaleString():v.toFixed(2);});},2500);
+
+// ===== CHAT SYSTEM =====
+const cdb={
+  'مرحبا':'أهلاً وسهلاً! 😊 كيف أساعدك في التداول؟',
+  'ما هو التداول':'التداول هو شراء وبيع الأصول لتحقيق الربح من تقلبات الأسعار. يشمل فوركس، أسهم، كريبتو، وسلع. 📊',
+  'الشموع':'الشموع اليابانية توضح حركة السعر. أهم أنماطها: المطرقة، الابتلاع، الدوجي. 🕯️',
+  'rsi':'مؤشر القوة النسبية: فوق 70 تشبع شرائي، تحت 30 تشبع بيعي. يقيس الزخم. 📈',
+  'مخاطر':'لا تخاطر بأكثر من 1-2% من رأس المال. ضع وقف خسارة دائماً. نسبة العائد 1:2 على الأقل. 🛡️',
+  'استراتيجية':'لدينا سكالبنج، سوينج، واختراق المستويات. كل منها له قواعد وإعدادات مختلفة. ',
+  'شكر':'العفو!  أنا هنا دائماً لمساعدتك. ',
+  'مساعدة':'اسألني عن: الأساسيات، الشموع، المؤشرات، الاستراتيجيات، المخاطر. ',
+  'واتساب':'تواصل مع عزالدين سلمان مباشرة عبر واتساب: +964 773 806 895 📱',
+  'فوركس':'الفوركس هو سوق تداول العملات الأجنبية، الأكبر عالمياً. يعمل 24/5 بسيولة هائلة. 💱',
+  'بيتكوين':'البيتكوين هو أصل رقمي لامركزي. سعره يتأثر بالعرض والطلب والتبني المؤسسي. '
+};
+function sc(){const i=document.getElementById('cin'),t=i.value.trim();if(!t)return;am('cms','u',t);i.value='';st('cms');setTimeout(()=>{rt('cms');am('cms','b',ga(t));},1000);}
+function am(id,ty,tx){const b=document.getElementById(id);b.innerHTML+=`<div class="mg ${ty==='u'?'u':'b'}"><div class="m-av">${ty==='u'?'👤':'🤖'}</div><div class="m-bb">${tx}</div></div>`;b.scrollTop=b.scrollHeight;}
+function st(id){const b=document.getElementById(id);b.innerHTML+=`<div class="mg b" id="t-${id}"><div class="m-av">🤖</div><div class="m-bb"><div class="typing"><span></span><span></span><span></span></div></div></div>`;b.scrollTop=b.scrollHeight;}
+function rt(id){document.getElementById(`t-${id}`)?.remove();}
+function ga(q){q=q.toLowerCase();for(let k in cdb)if(q.includes(k))return cdb[k];return `سؤال ممتاز! 🤔 "${q}" موضوع مهم. راجع قسم الدروس أو تواصل معي عبر واتساب 773806895 للحصول على تفاصيل دقيقة. 💡`;}
+
+// ===== AI FLOATING CHAT =====
+function ta(){document.getElementById('aiw').classList.toggle('sh');}
+function sa(){const i=document.getElementById('aii'),t=i.value.trim();if(!t)return;am('aim','u',t);i.value='';st('aim');setTimeout(()=>{rt('aim');am('aim','b',ga(t));},1000);}
+
+// ===== COMMENTS =====
+let cms=JSON.parse(localStorage.getItem('ez_cm')||'[]');
+if(cms.length===0){cms=[{id:1,name:'أحمد',text:'موقع رائع ومفيد جداً! ',date:'2026-04-28',reps:[{name:'عزالدين',text:'شكراً لك! بالتوفيق ',date:'2026-04-28'}]}];localStorage.setItem('ez_cm',JSON.stringify(cms));}
+function lc(){const l=document.getElementById('cl');l.innerHTML='';cms.forEach((c,i)=>{let rh='';if(c.reps?.length)rh='<div class="rpl">'+c.reps.map(r=>`<div class="rpi"><b>${r.name}</b><br>${r.text}</div>`).join('')+'</div>';l.innerHTML+=`<div class="ci2"><div class="cih"><div class="cia"><div class="cav">👤</div><div><div class="cnm">${c.name}</div><div class="cdt">${c.date}</div></div></div></div><div class="ctx">${c.text}</div><div class="cac"><button class="cbtn" onclick="tr(${i})">💬 رد</button><button class="cbtn">❤️ إعجاب</button></div><div class="rpf" id="rp-${i}"><input id="rn-${i}" placeholder="اسمك" value="متداول"><textarea id="rt-${i}" placeholder="ردك..."></textarea><button class="bt btp" onclick="ar(${i})" style="padding:6px 12px;font-size:12px">إرسال</button></div>${rh}</div>`;});}
+function ac(){const n=document.getElementById('cn').value.trim(),t=document.getElementById('ctx').value.trim();if(!n||!t){ntf('⚠️ املأ الحقول');return;}cms.unshift({id:Date.now(),name:n,text:t,date:new Date().toISOString().split('T')[0],reps:[]});localStorage.setItem('ez_cm',JSON.stringify(cms));lc();document.getElementById('cn').value='';document.getElementById('ctx').value='';ntf('✅ تم إضافة تعليقك');}
+function tr(i){document.getElementById(`rp-${i}`).classList.toggle('sh');}
+function ar(i){const n=document.getElementById(`rn-${i}`).value.trim(),t=document.getElementById(`rt-${i}`).value.trim();if(!n||!t){ntf('⚠️ املأ الحقول');return;}cms[i].reps.push({name:n,text:t,date:new Date().toISOString().split('T')[0]});localStorage.setItem('ez_cm',JSON.stringify(cms));lc();ntf('✅ تم الرد');}
+lc();
+
+// ===== CONTACT & NEWSLETTER =====
+function sco(){if(!document.getElementById('con').value||!document.getElementById('coem').value){ntf('⚠️ املأ الحقول المطلوبة');return;}ntf('✅ تم إرسال رسالتك بنجاح');document.getElementById('con').value='';document.getElementById('coem').value='';document.getElementById('com').value='';}
+function snl(){if(!document.getElementById('nle').value){ntf('⚠️ أدخل بريدك');return;}ntf('✅ تم الاشتراك بنجاح!');document.getElementById('nle').value='';}
+
+// ===== NOTIFICATION =====
+function ntf(t){const n=document.getElementById('ntf');document.getElementById('ntxt').textContent=t;n.classList.add('sh');setTimeout(()=>n.classList.remove('sh'),3000);}
+
+// ===== DOWNLOAD COURSE SYSTEM =====
+const cds={bg:{title:'دورة المبتدئ',desc:'أساسيات التداول',files:[{n:'01-مقدمة.pdf',t:'pdf',i:'📕',s:'2.5MB'},{n:'02-الشموع.pdf',t:'pdf',i:'📗',s:'3.1MB'},{n:'03-الدعم.pdf',t:'pdf',i:'📘',s:'2.8MB'}]},md:{title:'دورة المتوسط',desc:'المؤشرات والأنماط',files:[{n:'01-المؤشرات.pdf',t:'pdf',i:'',s:'4.2MB'},{n:'02-فيبوناتشي.pdf',t:'pdf',i:'📘',s:'2.9MB'}]},ad:{title:'دورة المتقدم',desc:'موجات إليوت والنفس',files:[{n:'01-إليوت.pdf',t:'pdf',i:'📕',s:'5.1MB'},{n:'02-النفس.pdf',t:'pdf',i:'📗',s:'3.5MB'}]},pr:{title:'دورة المحترف',desc:'خوارزمي وأساسي',files:[{n:'01-خوارزمي.pdf',t:'pdf',i:'📕',s:'6.3MB'},{n:'02-أساسي.pdf',t:'pdf',i:'📘',s:'4.8MB'}]}};
+function dlc(lv){const c=cds[lv];if(!c)return;const m=document.createElement('div');m.className='mdl';m.id='dlm';m.innerHTML=`<div class="mdl-ov" onclick="cdl()"></div><div class="mdl-bx"><div class="mdl-h"><div class="mdl-ic">📦</div><div><h3>${c.title}</h3><p>${c.desc} - ${c.files.length} ملفات</p></div></div><button class="mdl-cl" onclick="cdl()">✕</button><div class="mdl-fl">${c.files.map((f,i)=>`<div class="fr" id="f-${i}"><div class="fr-ic">${f.i}</div><div class="fr-inf"><h4>${f.n}</h4><p>${f.s}</p></div><button class="fr-btn" onclick="df('${lv}',${i},this)">تحميل 📥</button><div class="fr-pr"><div class="fr-bar"></div></div></div>`).join('')}</div><div class="mdl-f"><button class="dla" onclick="da('${lv}')">تحميل الكل 📦</button><button class="dlc" onclick="cdl()">إلغاء</button></div></div>`;document.body.appendChild(m);setTimeout(()=>m.classList.add('sh'),10);}
+function cdl(){const m=document.getElementById('dlm');if(m){m.classList.remove('sh');setTimeout(()=>m.remove(),300);}}
+function df(lv,ix,btn){const pr=btn.closest('.fr').querySelector('.fr-pr'),bar=pr.querySelector('.fr-bar');pr.style.display='block';let p=0;const iv=setInterval(()=>{p+=Math.random()*15+5;if(p>=100){p=100;clearInterval(iv);btn.textContent='✅ تم';btn.style.background='rgba(16,185,129,0.3)';ntf('✅ تم تحميل الملف');sh(lv,cds[lv].files[ix].n);}bar.style.width=p+'%';},150);}
+function da(lv){const btns=document.querySelectorAll('#dlm .fr-btn');btns.forEach((b,i)=>setTimeout(()=>df(lv,i,b),i*1000));ntf('📦 جاري تحميل الكل...');}
+function sh(lv,n){let h=JSON.parse(localStorage.getItem('ez_dl')||'[]');h.unshift({n,lv,date:new Date().toISOString()});localStorage.setItem('ez_dl',JSON.stringify(h));}
+
+// ===== KEYBOARD SHORTCUTS =====
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){cdl();clb();document.getElementById('aiw').classList.remove('sh');}});
+
+// ===== SMOOTH SCROLL FIX =====
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});document.getElementById('nv').classList.remove('sh');}));
+
+console.log('%c🚀 موقع عزالدين سلمان جاهز! 📊 واتساب: 773806895', 'color:#00f5ff;font-size:14px;font-weight:bold');
+</script>
+</body>
+</html> 
